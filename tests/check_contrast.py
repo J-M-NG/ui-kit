@@ -34,7 +34,7 @@ NON_TEXT = 3.0
 # --jm-colour-border-strong, which is checked at 3:1.
 PAIRS: list[tuple[str, str, float]] = []
 
-for bg in ("background", "surface", "surface-sunken"):
+for bg in ("background", "surface", "surface-sunken", "field"):
     for fg in ("text", "text-secondary", "link", "link-hover", "link-visited"):
         PAIRS.append((fg, bg, TEXT))
     for fg in ("border-strong", "focus", "accent"):
@@ -44,11 +44,16 @@ for bg in ("background", "surface", "surface-sunken"):
         PAIRS.append((status, bg, NON_TEXT))
 
 PAIRS += [
-    ("text", "accent-subtle", TEXT),
-    ("link", "accent-subtle", TEXT),
+    ("text", "accent-container", TEXT),
+    ("link", "accent-container", TEXT),
+    ("on-accent-container", "accent-container", TEXT),
     ("on-accent", "accent", TEXT),
     ("on-accent", "accent-hover", TEXT),
-    ("background", "error-text", TEXT),  # .jm-button--warning
+    ("on-danger", "danger-fill", TEXT),  # .jm-button--warning
+    ("on-danger", "danger-fill-hover", TEXT),  # .jm-button--warning:hover
+    ("disabled-text", "disabled-background", TEXT),  # disabled filled controls
+    ("disabled-text", "surface", TEXT),  # disabled secondary/ghost on surface
+    ("disabled-text", "background", TEXT),  # disabled secondary/ghost on page
 ]
 for status in ("success", "warning", "error", "info"):
     PAIRS += [

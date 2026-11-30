@@ -4,29 +4,36 @@
 /* Theme switch: a compact segmented control in the header. */
 .theme-switch {
   display: inline-flex;
-  border: var(--jm-border-width) solid var(--jm-colour-border-strong);
+  padding: 2px;
+  gap: 2px;
+  border: var(--jm-border-width) solid var(--jm-colour-border);
   border-radius: var(--jm-radius-md);
-  overflow: hidden;
+  background: var(--jm-colour-surface-sunken);
 }
 
 .theme-switch button {
-  min-height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.85rem;
   margin: 0;
   padding: 0 var(--jm-space-3);
   border: 0;
+  border-radius: var(--jm-radius-sm);
   background: transparent;
   color: var(--jm-colour-text-secondary);
   font: inherit;
   font-size: var(--jm-font-size-sm);
+  font-weight: var(--jm-font-weight-medium);
+  line-height: 1.2;
   cursor: pointer;
-}
-
-.theme-switch button + button {
-  border-left: var(--jm-border-width) solid var(--jm-colour-border-strong);
+  transition: background-color var(--jm-duration-fast) var(--jm-ease-standard),
+    color var(--jm-duration-fast) var(--jm-ease-standard),
+    box-shadow var(--jm-duration-fast) var(--jm-ease-standard);
 }
 
 .theme-switch button:hover {
-  background: var(--jm-colour-surface-sunken);
+  background: color-mix(in srgb, currentColor 7%, transparent);
   color: var(--jm-colour-text);
 }
 
@@ -36,7 +43,8 @@
 
 /* Same weight as the other buttons, so pressing one does not resize the group. */
 .theme-switch button[aria-pressed="true"] {
-  background: var(--jm-colour-accent-subtle);
+  background: var(--jm-colour-surface);
+  box-shadow: inset 0 0 0 1px var(--jm-colour-border), var(--jm-shadow-sm);
   color: var(--jm-colour-text);
 }
 
@@ -102,6 +110,9 @@
 }
 
 .site-presets button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 2.25rem;
   margin: 0;
   padding: var(--jm-space-1) var(--jm-space-3);
@@ -111,17 +122,28 @@
   color: var(--jm-colour-text);
   font: inherit;
   font-size: var(--jm-font-size-sm);
+  font-weight: var(--jm-font-weight-medium);
+  line-height: 1.2;
   cursor: pointer;
+  transition: background-color var(--jm-duration-fast) var(--jm-ease-standard),
+    border-color var(--jm-duration-fast) var(--jm-ease-standard),
+    transform var(--jm-duration-fast) var(--jm-ease-emphasized);
 }
 
 .site-presets button:hover {
-  background: var(--jm-colour-surface-sunken);
+  border-color: var(--jm-colour-text);
+  background: color-mix(in srgb, var(--jm-colour-surface) 92%, var(--jm-colour-text));
+}
+
+.site-presets button:active {
+  transform: scale(0.98);
 }
 
 .site-presets button[aria-pressed="true"] {
   border-color: var(--jm-colour-accent);
-  background: var(--jm-colour-accent-subtle);
-  color: var(--jm-colour-text);
+  background: var(--jm-colour-accent-container);
+  color: var(--jm-colour-on-accent-container);
+  font-weight: var(--jm-font-weight-semibold);
 }
 
 /* Example frame: the live sample, then its class list underneath. */
@@ -130,6 +152,13 @@
   border: var(--jm-border-width) solid var(--jm-colour-border);
   border-radius: var(--jm-radius-lg);
   background: var(--jm-colour-surface);
+}
+
+/* Frameless demo slot for components that are already surfaces (cards, panels). */
+.example--plain {
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .example-code {

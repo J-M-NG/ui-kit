@@ -4,7 +4,7 @@
 
 The CSS I use for forms, tables and dashboards across my projects. It's one stylesheet with no framework and no build step, plus an optional script and a Streamlit theme. Colours pass WCAG 2.2 AA contrast in light and dark. Projects can change the accent colour, heading font and corner radius; everything else is shared.
 
-**Status:** 1.0.0, not yet tagged. Until a release is tagged, copy `ui-kit.css` from a specific commit on `main` so your copy does not move under you. Documentation site: [https://j-m-ng.github.io/ui-kit/](https://j-m-ng.github.io/ui-kit/).
+**Status:** 1.0.0. Copy `ui-kit.css` from a tagged release (for example `v1.0.0`) so your copy does not move under you. Documentation site: [https://j-m-ng.github.io/ui-kit/](https://j-m-ng.github.io/ui-kit/).
 
 ## What's in the repo
 - `ui-kit.css`: tokens, base styles and `jm-` components in cascade layers.
@@ -17,7 +17,7 @@ The CSS I use for forms, tables and dashboards across my projects. It's one styl
 
 ## Adopt the kit
 1. Copy `ui-kit.css` (and optionally `ui-kit.js`) into your project, e.g. `static/ui-kit/`.
-2. Load DM Serif Display and DM Sans from Google Fonts (optional — `ui-kit.css` falls back cleanly to system fonts), then link `ui-kit.css` before your project CSS.
+2. Load Newsreader (optical serif, 500 and 600) and DM Sans (400, 500, 600, 700) from Google Fonts (optional: `ui-kit.css` falls back cleanly to system fonts), then link `ui-kit.css` before your project CSS.
 3. Optionally link a [preset](presets/README.md) after `ui-kit.css`, or override only the [documented hooks](#project-hooks).
 4. Run `python3 tests/check_contrast.py --project path/to/project.css` when changing colours.
 
@@ -25,7 +25,7 @@ The CSS I use for forms, tables and dashboards across my projects. It's one styl
 - WCAG 2.2 AA: contrast, visible focus, keyboard use, 400% zoom.
 - Semantic HTML first; classes style real elements.
 - No build step, no framework; OS-driven light and dark themes.
-- Type: DM Serif Display for page and section headings (h1 to h3), DM Sans for everything else (with tabular figures for numbers and dates and system fallbacks); monospace only for code.
+- Type: Newsreader serif for page and section headings (h1 to h3), DM Sans for everything else (with tabular figures for numbers and dates and system fallbacks); monospace only for code.
 - Copy follows [`examples/content-style.html`](examples/content-style.html).
 
 ## Tokens
@@ -34,7 +34,7 @@ Use semantic tokens (`--jm-colour-text`, `--jm-colour-accent`, …), not palette
 Open [`examples/index.html`](examples/index.html) for the token sheet with swatches (serve the repo over HTTP so palette names resolve).
 
 ## Components
-[`examples/components.html`](examples/components.html) documents buttons, forms, feedback, tables, layout, **breadcrumbs**, **pagination**, **tabs**, **cards**, **dialogs**, and more.
+[`examples/components.html`](examples/components.html) documents buttons (primary, tonal, secondary, ghost, warning), forms, feedback, tables, layout, **breadcrumbs**, **pagination**, **tabs**, **cards**, **dialogs**, and more.
 
 [`examples/dashboard.html`](examples/dashboard.html) shows composition patterns (panels, figures, charts, trails). Sort/filter needs `ui-kit.js`.
 
@@ -50,6 +50,8 @@ In your own stylesheet loaded **after** `ui-kit.css`:
   --jm-font-family-heading: system-ui, sans-serif;
   --jm-colour-accent: #0b6e8f;
   --jm-colour-accent-hover: #095a75;
+  --jm-colour-accent-container: #e8f5fa;
+  --jm-colour-on-accent-container: #095a75;
   --jm-colour-link: #0b6e8f;
   --jm-colour-focus: #095a75;
 }
@@ -57,6 +59,8 @@ In your own stylesheet loaded **after** `ui-kit.css`:
   :root:not([data-theme="light"]) {
     --jm-colour-accent: #5fb6d6;
     --jm-colour-accent-hover: #e8f5fa;
+    --jm-colour-accent-container: #062633;
+    --jm-colour-on-accent-container: #e8f5fa;
     --jm-colour-link: #5fb6d6;
     --jm-colour-focus: #5fb6d6;
   }
@@ -64,6 +68,8 @@ In your own stylesheet loaded **after** `ui-kit.css`:
 :root[data-theme="dark"] {
   --jm-colour-accent: #5fb6d6;
   --jm-colour-accent-hover: #e8f5fa;
+  --jm-colour-accent-container: #062633;
+  --jm-colour-on-accent-container: #e8f5fa;
   --jm-colour-link: #5fb6d6;
   --jm-colour-focus: #5fb6d6;
 }

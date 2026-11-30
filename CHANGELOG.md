@@ -2,24 +2,30 @@
 
 All notable changes to this project are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-No version has been tagged yet. Earlier drafts of this file listed 1.0.1 and 1.1.0 as separate releases on the same day; they were never tagged, so their changes are folded into 1.0.0 below. Tag `v1.0.0` on the commit you want to freeze.
-
 ## [Unreleased]
+
+## [1.0.0] - 2026-11-30
 
 ### Added
 - On this page contents (`jm-toc`, with the `jm-with-toc` layout): a list of the page's sections that stays in view while scrolling. It's a sticky side column from 48em, with its own scroll when long, and a sticky bar that opens to the list on phones. It works without JavaScript; `ui-kit.js` marks the current section and closes the phone bar after a link is chosen. `--jm-toc-offset` allows for a sticky header. It's used on every documentation page, and the Composition sidebar now uses it instead of `jm-sidenav`.
+- Button variants: `.jm-button--tonal` (M3 filled tonal using `--jm-colour-accent-container`) and `.jm-button--ghost` (quiet text action with 8% state layer).
+- Tokens: `--jm-colour-field`, `--jm-colour-accent-container`, `--jm-colour-on-accent-container`, `--jm-colour-danger-fill`, `--jm-colour-danger-fill-hover`, `--jm-colour-on-danger`, `--jm-colour-disabled-background`, `--jm-colour-disabled-text`, `--jm-colour-scrim`, `--jm-glass-surface`, `--jm-blur-overlay`, `--jm-blur-scrim`, `--jm-radius-xs`, `--jm-radius-xl`, `--jm-ease-standard`, `--jm-ease-emphasized`.
 
 ### Changed
-- Surfaces: the page sits on `--jm-colour-background` (grey-50 in light) and `jm-panel`, `jm-card`, `jm-dialog` and the header sit on `--jm-colour-surface`, so raised content reads as raised in both themes. Table headers use a rule instead of a filled band; the information banner uses its own tint like the other banners; hover states use `--jm-colour-surface-sunken`.
-- Type: one pairing rule. Serif (`--jm-font-family-heading`) for h1 to h3 only; h4, panel, card, dialog, caption, chart, error-summary and empty-state titles use the system sans at semibold. Headings use weight 600 (new token `--jm-font-weight-semibold`) with milder tracking; h1 scales from 2rem on phones to 2.75rem. The heading stack now ends in Noto Serif and DejaVu Serif instead of a generic serif.
+- Default colour scheme and legibility: Obsidian neutral accent (`--jm-grey-900` in light, `--jm-grey-50` in dark) paired with distinct blue hyperlinks (`--jm-blue-600` / `--jm-blue-300`), recessed dark-mode form fields (`--jm-colour-field`), solid crimson danger buttons (`--jm-colour-danger-fill`), 3:1 `--jm-colour-border-strong` outlines on secondary buttons and pagination, and explicit `>= 4.5:1` disabled tokens instead of `opacity` washout.
+- Elevation and overlays: cards, panels, sidebar and banners are flat opaque surfaces with a 1px border (no glass blur or ghost-card shadows). Translucent blur is reserved strictly for floating overlays (sticky header, mobile TOC bar, dialog backdrop).
+- Buttons: Moon soft-rounded geometry (`--jm-radius-md`), solid fills with no inset highlights or hover lifts, and a 5-tier hierarchy (primary, tonal, secondary, ghost, warning).
+- Shape rules: pill radius is reserved for status tags (and non-interactive data bars); header nav, sidenav and tabs use `--jm-radius-md` with semibold weight on active items. Status banners use `--jm-radius-sm` to pair cleanly with their 4px left stripe.
+- Tabs: segmented track (`--jm-colour-surface-sunken`) with a level-1 raised active tab (`--jm-colour-surface` + `--jm-shadow-sm`).
+- Surfaces: the page sits on `--jm-colour-background` (grey-50 in light) and `jm-panel`, `jm-card`, `jm-dialog` sit on `--jm-colour-surface`. Table headers use a rule instead of a filled band; the information banner uses its own tint like the other banners.
+- Type and alignment: headings (h1 to h3) use Newsreader optical-size serif (`--jm-font-family-heading`, weights `500;600`) with `text-wrap: pretty`; body, controls and component titles use DM Sans (`--jm-font-family`, weights `400;500;600;700`). Fixed baseline alignment across tables, heat tables, summary lists, activity trails, form error messages, inline code chips and mobile header navigation, and set explicit text colours on `.jm-page`, `.jm-banner`, `.jm-error-summary`, `.jm-panel` and `.jm-card` so hosted/embedded pages never inherit mismatched host text colours.
 - Key figures use tabular sans figures instead of monospace; numeric table headers are no longer monospace (cells still are).
-- Tabs mark the selected tab with an accent underline, so they work on any surface. The selected tab and the current header link no longer change font weight, so selecting a tab or changing page does not shift the items beside them.
 - `html` reserves the scrollbar's space (`scrollbar-gutter: stable`), so content does not move sideways between pages that scroll and pages that do not.
 - `jm-empty` centres its content properly. Buttons placed directly in a `jm-stack` keep their own width.
-- Header: on phones the navigation takes its own row under the name; nav links are smaller.
-- Secondary buttons are transparent, so they sit correctly on any surface.
+- Header: sticky frosted overlay; on phones the navigation takes its own row under the name and nav links are smaller.
 
 ### Removed
+- `--jm-colour-accent-subtle` (merged into `--jm-colour-accent-container`).
 - `jm-empty--pattern` and `jm-loading--blocks` (never tagged): they rendered as broken-looking boxes. Use plain `jm-empty` and `jm-loading`.
 - `presets/default-serif.css`, which only restated the defaults. `presets/matt-warm.css` is renamed `presets/teal.css` and its dark hover now uses a palette colour.
 
@@ -30,9 +36,7 @@ No version has been tagged yet. Earlier drafts of this file listed 1.0.1 and 1.1
 - Foundation type scale shows the actual heading face and sizes; status samples match the banners.
 - Streamlit `chartCategoricalColors` matches `--jm-colour-chart-1` again; README claims about tests corrected.
 
-## [1.0.0] - not tagged
-
-### Added
+### Initial baseline
 - Tokens: palette; semantic colours for light and dark themes (surfaces, text, borders, accent, links, focus, success, warning, error, info); chart series (`--jm-colour-chart-1` to `-5`, `-other`) and a five-step sequential heat scale; spacing, type, radius, shadow, focus ring, breakpoint and motion tokens. All prefixed `--jm-`, in cascade layers `jm.tokens`, `jm.base`, `jm.components`, `jm.utilities`.
 - Project hooks: `--jm-radius-scale`, `--jm-font-family-heading` and the accent colour tokens; `tests/check_contrast.py --project` checks a project's overrides. Optional presets in `presets/`.
 - Components: buttons (primary, secondary, warning, disabled), text input (with widths), textarea, select, checkboxes and radios, fields with hint and error message, date input, error summary, summary list, status tags, notification banners, table, details, skip link, header, footer, breadcrumbs, pagination, tabs, card, dialog; layout (`jm-page`, `jm-container`, `jm-stack`, `jm-cluster`).
