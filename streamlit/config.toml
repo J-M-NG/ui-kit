@@ -8,11 +8,11 @@ chartCategoricalColors = ["#1f5296", "#9a5b00", "#6a3d9a", "#17623a", "#9e2222"]
 
 [theme.light]
 # --jm-colour-accent, --jm-colour-background, --jm-colour-surface, --jm-colour-text, --jm-colour-link
-primaryColor = "#2b67b5"
+primaryColor = "#17191c"
 backgroundColor = "#f5f6f8"
 secondaryBackgroundColor = "#ffffff"
 textColor = "#17191c"
-linkColor = "#2b67b5"
+linkColor = "#17191c"
 linkUnderline = false
 
 [theme.light.sidebar]
@@ -21,12 +21,12 @@ secondaryBackgroundColor = "#eaecef"
 textColor = "#17191c"
 
 [theme.dark]
-# Dark semantic tokens (--jm-blue-300 accent, grey-900 background, etc.)
-primaryColor = "#7fa8dd"
+# Dark semantic tokens (Obsidian neutral accent, grey-900 background, etc.)
+primaryColor = "#f5f6f8"
 backgroundColor = "#17191c"
 secondaryBackgroundColor = "#24282d"
 textColor = "#f5f6f8"
-linkColor = "#7fa8dd"
+linkColor = "#f5f6f8"
 linkUnderline = false
 chartCategoricalColors = ["#7fa8dd", "#f0b44c", "#c3a6e6", "#6cc08a", "#ee8a8a"]
 

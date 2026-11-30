@@ -17,3 +17,17 @@ When building a UI and no `jm-` class exists in `ui-kit.css`:
 
 ## Naming
 Follow the Naming section of the vault's `CLAUDE.md`: branches `ui-kit/<type>-<short-description>`, commits and pull request titles start with `ui-kit:`.
+
+## Anti-slop rules
+Standing design constraints for all edits to this kit:
+- No `backdrop-filter` blur on static surfaces (cards, panels, sidebars). Blur is reserved for overlays only (sticky header, mobile TOC bar, dialog scrim).
+- No radial-gradient or ambient glow page backgrounds.
+- No gradient buttons, inset top highlights, or `translateY` hover lifts.
+- No indigo/violet or beige defaults.
+- No uppercase tracked eyebrow labels.
+- No card-in-card or panel-in-card nesting.
+- No em-dashes (`—`) in UI copy or docs; use commas, colons or full stops.
+- No invented display stats or marketing filler.
+- No emoji as UI icons.
+- Pill radius is for status tags only (plus non-interactive data bars).
+- One edge treatment per surface: border OR shadow, never both.

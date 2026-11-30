@@ -44,11 +44,13 @@ for bg in ("background", "surface", "surface-sunken"):
         PAIRS.append((status, bg, NON_TEXT))
 
 PAIRS += [
-    ("text", "accent-subtle", TEXT),
-    ("link", "accent-subtle", TEXT),
+    ("text", "accent-container", TEXT),
+    ("link", "accent-container", TEXT),
+    ("on-accent-container", "accent-container", TEXT),
     ("on-accent", "accent", TEXT),
     ("on-accent", "accent-hover", TEXT),
     ("background", "error-text", TEXT),  # .jm-button--warning
+    ("background", "error", TEXT),  # .jm-button--warning:hover
 ]
 for status in ("success", "warning", "error", "info"):
     PAIRS += [
