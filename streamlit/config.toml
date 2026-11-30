@@ -21,16 +21,16 @@ secondaryBackgroundColor = "#eaecef"
 textColor = "#17191c"
 
 [theme.dark]
-# Dark semantic tokens (Obsidian neutral accent, grey-900 background, blue-300 links)
-primaryColor = "#f5f6f8"
+# Dark semantic tokens (high-contrast white text, blue-200 links)
+primaryColor = "#ffffff"
 backgroundColor = "#17191c"
 secondaryBackgroundColor = "#24282d"
-textColor = "#f5f6f8"
-linkColor = "#7fa8dd"
+textColor = "#ffffff"
+linkColor = "#adc8eb"
 linkUnderline = false
 chartCategoricalColors = ["#7fa8dd", "#f0b44c", "#c3a6e6", "#6cc08a", "#ee8a8a"]
 
 [theme.dark.sidebar]
 backgroundColor = "#24282d"
 secondaryBackgroundColor = "#0e1012"
-textColor = "#f5f6f8"
+textColor = "#ffffff"

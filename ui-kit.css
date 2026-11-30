@@ -51,24 +51,28 @@
     --jm-blue-950: #0b1a2e;
 
     --jm-green-50: #eaf6ee;
+    --jm-green-200: #96dbaf;
     --jm-green-300: #6cc08a;
     --jm-green-600: #1e7a43;
     --jm-green-700: #17623a;
     --jm-green-950: #0d2818;
 
     --jm-amber-50: #fdf5e3;
+    --jm-amber-200: #f7cc7f;
     --jm-amber-300: #f0b44c;
     --jm-amber-600: #9a5b00;
     --jm-amber-700: #7a4800;
     --jm-amber-950: #2e1d02;
 
     --jm-red-50: #fcecec;
+    --jm-red-200: #f6b0b0;
     --jm-red-300: #ee8a8a;
     --jm-red-600: #c02b2b;
     --jm-red-700: #9e2222;
     --jm-red-950: #2e0f0f;
 
     --jm-sky-50: #e8f5fa;
+    --jm-sky-200: #93d3ea;
     --jm-sky-300: #5fb6d6;
     --jm-sky-600: #0b6e8f;
     --jm-sky-700: #095a75;
@@ -276,45 +280,45 @@
       --jm-colour-surface-sunken: var(--jm-grey-950);
       --jm-colour-field: var(--jm-grey-950);
 
-      --jm-colour-text: var(--jm-grey-50);
-      --jm-colour-text-secondary: var(--jm-grey-300);
+      --jm-colour-text: var(--jm-grey-0);
+      --jm-colour-text-secondary: var(--jm-grey-200);
 
       --jm-colour-border: var(--jm-grey-700);
       --jm-colour-border-strong: var(--jm-grey-400);
 
-      --jm-colour-accent: var(--jm-grey-50);
+      --jm-colour-accent: var(--jm-grey-0);
       --jm-colour-accent-hover: var(--jm-grey-200);
       --jm-colour-accent-container: var(--jm-grey-700);
-      --jm-colour-on-accent-container: var(--jm-grey-50);
+      --jm-colour-on-accent-container: var(--jm-grey-0);
       --jm-colour-on-accent: var(--jm-grey-950);
 
-      --jm-colour-link: var(--jm-blue-300);
-      --jm-colour-link-hover: var(--jm-blue-200);
+      --jm-colour-link: var(--jm-blue-200);
+      --jm-colour-link-hover: var(--jm-blue-100);
       --jm-colour-link-visited: var(--jm-purple-300);
 
-      --jm-colour-focus: var(--jm-blue-300);
+      --jm-colour-focus: var(--jm-blue-200);
 
       --jm-colour-danger-fill: var(--jm-red-600);
       --jm-colour-danger-fill-hover: var(--jm-red-700);
       --jm-colour-on-danger: var(--jm-grey-0);
 
       --jm-colour-disabled-background: var(--jm-grey-950);
-      --jm-colour-disabled-text: var(--jm-grey-400);
+      --jm-colour-disabled-text: var(--jm-grey-300);
 
       --jm-colour-success: var(--jm-green-300);
-      --jm-colour-success-text: var(--jm-green-300);
+      --jm-colour-success-text: var(--jm-green-200);
       --jm-colour-success-background: var(--jm-green-950);
 
       --jm-colour-warning: var(--jm-amber-300);
-      --jm-colour-warning-text: var(--jm-amber-300);
+      --jm-colour-warning-text: var(--jm-amber-200);
       --jm-colour-warning-background: var(--jm-amber-950);
 
       --jm-colour-error: var(--jm-red-300);
-      --jm-colour-error-text: var(--jm-red-300);
+      --jm-colour-error-text: var(--jm-red-200);
       --jm-colour-error-background: var(--jm-red-950);
 
       --jm-colour-info: var(--jm-sky-300);
-      --jm-colour-info-text: var(--jm-sky-300);
+      --jm-colour-info-text: var(--jm-sky-200);
       --jm-colour-info-background: var(--jm-sky-950);
 
       --jm-colour-chart-1: var(--jm-blue-300);
@@ -352,45 +356,45 @@
     --jm-colour-surface-sunken: var(--jm-grey-950);
     --jm-colour-field: var(--jm-grey-950);
 
-    --jm-colour-text: var(--jm-grey-50);
-    --jm-colour-text-secondary: var(--jm-grey-300);
+    --jm-colour-text: var(--jm-grey-0);
+    --jm-colour-text-secondary: var(--jm-grey-200);
 
     --jm-colour-border: var(--jm-grey-700);
     --jm-colour-border-strong: var(--jm-grey-400);
 
-    --jm-colour-accent: var(--jm-grey-50);
+    --jm-colour-accent: var(--jm-grey-0);
     --jm-colour-accent-hover: var(--jm-grey-200);
     --jm-colour-accent-container: var(--jm-grey-700);
-    --jm-colour-on-accent-container: var(--jm-grey-50);
+    --jm-colour-on-accent-container: var(--jm-grey-0);
     --jm-colour-on-accent: var(--jm-grey-950);
 
-    --jm-colour-link: var(--jm-blue-300);
-    --jm-colour-link-hover: var(--jm-blue-200);
+    --jm-colour-link: var(--jm-blue-200);
+    --jm-colour-link-hover: var(--jm-blue-100);
     --jm-colour-link-visited: var(--jm-purple-300);
 
-    --jm-colour-focus: var(--jm-blue-300);
+    --jm-colour-focus: var(--jm-blue-200);
 
     --jm-colour-danger-fill: var(--jm-red-600);
     --jm-colour-danger-fill-hover: var(--jm-red-700);
     --jm-colour-on-danger: var(--jm-grey-0);
 
     --jm-colour-disabled-background: var(--jm-grey-950);
-    --jm-colour-disabled-text: var(--jm-grey-400);
+    --jm-colour-disabled-text: var(--jm-grey-300);
 
     --jm-colour-success: var(--jm-green-300);
-    --jm-colour-success-text: var(--jm-green-300);
+    --jm-colour-success-text: var(--jm-green-200);
     --jm-colour-success-background: var(--jm-green-950);
 
     --jm-colour-warning: var(--jm-amber-300);
-    --jm-colour-warning-text: var(--jm-amber-300);
+    --jm-colour-warning-text: var(--jm-amber-200);
     --jm-colour-warning-background: var(--jm-amber-950);
 
     --jm-colour-error: var(--jm-red-300);
-    --jm-colour-error-text: var(--jm-red-300);
+    --jm-colour-error-text: var(--jm-red-200);
     --jm-colour-error-background: var(--jm-red-950);
 
     --jm-colour-info: var(--jm-sky-300);
-    --jm-colour-info-text: var(--jm-sky-300);
+    --jm-colour-info-text: var(--jm-sky-200);
     --jm-colour-info-background: var(--jm-sky-950);
 
     --jm-colour-chart-1: var(--jm-blue-300);
