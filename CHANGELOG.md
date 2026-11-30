@@ -2,9 +2,9 @@
 
 All notable changes to this project are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-No version has been tagged yet. Earlier drafts of this file listed 1.0.1 and 1.1.0 as separate releases on the same day; they were never tagged, so their changes are folded into 1.0.0 below. Tag `v1.0.0` on the commit you want to freeze.
-
 ## [Unreleased]
+
+## [1.0.0] - 2026-11-30
 
 ### Added
 - On this page contents (`jm-toc`, with the `jm-with-toc` layout): a list of the page's sections that stays in view while scrolling. It's a sticky side column from 48em, with its own scroll when long, and a sticky bar that opens to the list on phones. It works without JavaScript; `ui-kit.js` marks the current section and closes the phone bar after a link is chosen. `--jm-toc-offset` allows for a sticky header. It's used on every documentation page, and the Composition sidebar now uses it instead of `jm-sidenav`.
@@ -36,9 +36,7 @@ No version has been tagged yet. Earlier drafts of this file listed 1.0.1 and 1.1
 - Foundation type scale shows the actual heading face and sizes; status samples match the banners.
 - Streamlit `chartCategoricalColors` matches `--jm-colour-chart-1` again; README claims about tests corrected.
 
-## [1.0.0] - not tagged
-
-### Added
+### Initial baseline
 - Tokens: palette; semantic colours for light and dark themes (surfaces, text, borders, accent, links, focus, success, warning, error, info); chart series (`--jm-colour-chart-1` to `-5`, `-other`) and a five-step sequential heat scale; spacing, type, radius, shadow, focus ring, breakpoint and motion tokens. All prefixed `--jm-`, in cascade layers `jm.tokens`, `jm.base`, `jm.components`, `jm.utilities`.
 - Project hooks: `--jm-radius-scale`, `--jm-font-family-heading` and the accent colour tokens; `tests/check_contrast.py --project` checks a project's overrides. Optional presets in `presets/`.
 - Components: buttons (primary, secondary, warning, disabled), text input (with widths), textarea, select, checkboxes and radios, fields with hint and error message, date input, error summary, summary list, status tags, notification banners, table, details, skip link, header, footer, breadcrumbs, pagination, tabs, card, dialog; layout (`jm-page`, `jm-container`, `jm-stack`, `jm-cluster`).
