@@ -7,7 +7,7 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:wght@400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../ui-kit.css">
   <link rel="stylesheet" href="site.css">
   <script src="site.js"></script>
@@ -15,23 +15,22 @@
     /* Page-only layout for this sheet. Not part of the kit. */
     .sheet section > h2 { margin-bottom: var(--jm-space-4); }
     .grid { display: grid; gap: var(--jm-space-4); grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); padding: 0; margin: 0; list-style: none; }
-    .swatch { border: var(--jm-border-width) solid var(--jm-colour-border); border-radius: var(--jm-radius-lg); overflow: hidden; background: var(--jm-colour-background); }
+    .swatch { border: var(--jm-border-width) solid var(--jm-colour-border); border-radius: var(--jm-radius-lg); overflow: hidden; background: var(--jm-colour-surface); }
     .swatch-chip { height: 4rem; border-bottom: var(--jm-border-width) solid var(--jm-colour-border); }
     .swatch-label { padding: var(--jm-space-2) var(--jm-space-3); font-size: var(--jm-font-size-sm); }
-    .swatch-label code { display: block; overflow-wrap: anywhere; }
+    .swatch-label code { display: block; padding: 0; border: 0; background: none; overflow-wrap: anywhere; }
     .swatch-value { color: var(--jm-colour-text-secondary); }
-    .pair { padding: var(--jm-space-3) var(--jm-space-4); border: var(--jm-border-width) solid var(--jm-colour-border); border-left-width: var(--jm-border-width-heavy); border-radius: var(--jm-radius-lg); }
+    .pair { padding: var(--jm-space-3) var(--jm-space-4); border: var(--jm-border-width) solid var(--jm-colour-border); border-left-width: var(--jm-border-width-heavy); border-radius: var(--jm-radius-sm); }
     .pair strong { display: block; }
-    .pair code { display: block; margin-top: var(--jm-space-2); font-size: var(--jm-font-size-sm); }
-    .scale-row { display: grid; grid-template-columns: 9rem 1fr; gap: var(--jm-space-4); align-items: center; padding: var(--jm-space-2) 0; border-bottom: var(--jm-border-width) solid var(--jm-colour-border); }
-    .scale-row code { font-size: var(--jm-font-size-sm); }
+    .pair code { display: block; margin-top: var(--jm-space-2); padding: 0; border: 0; background: none; font-size: var(--jm-font-size-sm); }
+    .scale-row { display: grid; grid-template-columns: 12.5rem 1fr; gap: var(--jm-space-4); align-items: baseline; padding: var(--jm-space-3) 0; border-bottom: var(--jm-border-width) solid var(--jm-colour-border); }
+    .scale-row:has(.bar) { align-items: center; }
+    .scale-row > code:first-child { justify-self: start; font-size: var(--jm-font-size-sm); }
     .bar { height: var(--jm-space-4); background: var(--jm-colour-accent); border-radius: var(--jm-radius-sm); }
     .box { height: 5rem; background: var(--jm-colour-surface); border: var(--jm-border-width) solid var(--jm-colour-border-strong); display: grid; place-items: center; font-size: var(--jm-font-size-sm); }
     .focus-demo { display: flex; flex-wrap: wrap; gap: var(--jm-space-5); align-items: center; padding: var(--jm-space-5); }
     .focus-demo .on-accent-block { background: var(--jm-colour-accent); color: var(--jm-colour-on-accent); padding: var(--jm-space-2) var(--jm-space-4); border-radius: var(--jm-radius-md); }
     .forced-focus { box-shadow: var(--jm-focus-ring); }
-    table { border-collapse: collapse; width: 100%; font-size: var(--jm-font-size-sm); }
-    th, td { text-align: left; padding: var(--jm-space-2) var(--jm-space-3); border-bottom: var(--jm-border-width) solid var(--jm-colour-border); }
     @media (max-width: 40em) { .scale-row { grid-template-columns: 1fr; gap: var(--jm-space-2); } }
   </style>
 </head>
@@ -91,12 +90,12 @@
 
   <section aria-labelledby="surfaces">
     <h2 id="surfaces">Surfaces, text and borders</h2>
-    <ul class="grid" data-swatches="background surface surface-sunken text text-secondary border border-strong"></ul>
+    <ul class="grid" data-swatches="background surface surface-sunken field text text-secondary border border-strong disabled-background disabled-text"></ul>
   </section>
 
   <section aria-labelledby="accent">
     <h2 id="accent">Accent, links and focus</h2>
-    <ul class="grid" data-swatches="accent accent-hover accent-container on-accent-container on-accent link link-hover link-visited focus"></ul>
+    <ul class="grid" data-swatches="accent accent-hover accent-container on-accent-container on-accent link link-hover link-visited focus danger-fill on-danger"></ul>
   </section>
 
   <section aria-labelledby="status">
@@ -137,11 +136,11 @@
 
   <section aria-labelledby="type">
     <h2 id="type">Type scale</h2>
-    <p>Page and section headings (h1 to h3) use <strong>DM Serif Display</strong> (<code>--jm-font-family-heading</code>); body text, labels and component titles use <strong>DM Sans</strong> (<code>--jm-font-family</code>), falling back cleanly to system fonts if Google Fonts are not loaded. Body text is <code>--jm-font-size-md</code> (16px).</p>
-    <div class="scale-row"><code>3xl / h1, 44px (32px on phones)</code><span style="font-family: var(--jm-font-family-heading); font-size: var(--jm-font-size-3xl); line-height: var(--jm-line-height-tight); font-weight: 400; letter-spacing: -0.025em">Winter catalogue</span></div>
-    <div class="scale-row"><code>2xl / h2, 32px</code><span style="font-family: var(--jm-font-family-heading); font-size: var(--jm-font-size-2xl); line-height: var(--jm-line-height-tight); font-weight: 400; letter-spacing: -0.015em">Winter catalogue</span></div>
-    <div class="scale-row"><code>xl / h3, 24px</code><span style="font-family: var(--jm-font-family-heading); font-size: var(--jm-font-size-xl); line-height: var(--jm-line-height-tight); font-weight: 400">Winter catalogue</span></div>
-    <div class="scale-row"><code>lg / h4 and titles, 19px</code><span style="font-size: var(--jm-font-size-lg); font-weight: 700">Winter catalogue, 7 November 2026</span></div>
+    <p>Page and section headings (h1 to h3) use <strong>Plus Jakarta Sans</strong> (<code>--jm-font-family-heading</code>); body text, labels and component titles use <strong>DM Sans</strong> (<code>--jm-font-family</code>), falling back cleanly to system fonts if Google Fonts are not loaded. Body text is <code>--jm-font-size-md</code> (16px).</p>
+    <div class="scale-row"><code>3xl / h1, 40px</code><span style="font-family: var(--jm-font-family-heading); font-size: var(--jm-font-size-3xl); line-height: 1.15; font-weight: 700; letter-spacing: -0.022em">Winter catalogue</span></div>
+    <div class="scale-row"><code>2xl / h2, 27px</code><span style="font-family: var(--jm-font-family-heading); font-size: var(--jm-font-size-2xl); line-height: 1.2; font-weight: 600; letter-spacing: -0.016em">Winter catalogue</span></div>
+    <div class="scale-row"><code>xl / h3, 20px</code><span style="font-family: var(--jm-font-family-heading); font-size: var(--jm-font-size-xl); line-height: 1.28; font-weight: 600; letter-spacing: -0.01em">Winter catalogue</span></div>
+    <div class="scale-row"><code>lg / h4 &amp; lead, 17px</code><span style="font-size: var(--jm-font-size-lg); font-weight: 600">Winter catalogue, 7 November 2026</span></div>
     <div class="scale-row"><code>md / body, 16px</code><span style="font-size: var(--jm-font-size-md)">Winter catalogue, 7 November 2026</span></div>
     <div class="scale-row"><code>sm, 14px</code><span style="font-size: var(--jm-font-size-sm)">Winter catalogue, 7 November 2026</span></div>
     <div class="scale-row"><code>xs, 13px</code><span style="font-size: var(--jm-font-size-xs)">Captions only</span></div>
@@ -165,9 +164,11 @@
   <section aria-labelledby="radius">
     <h2 id="radius">Radius and shadow</h2>
     <ul class="grid">
+      <li class="box" style="border-radius: var(--jm-radius-xs)"><code>--jm-radius-xs</code></li>
       <li class="box" style="border-radius: var(--jm-radius-sm)"><code>--jm-radius-sm</code></li>
       <li class="box" style="border-radius: var(--jm-radius-md)"><code>--jm-radius-md</code></li>
       <li class="box" style="border-radius: var(--jm-radius-lg)"><code>--jm-radius-lg</code></li>
+      <li class="box" style="border-radius: var(--jm-radius-xl)"><code>--jm-radius-xl</code></li>
       <li class="box" style="border-radius: var(--jm-radius-pill)"><code>--jm-radius-pill</code></li>
       <li class="box" style="box-shadow: var(--jm-shadow-sm); border-color: var(--jm-colour-border)"><code>--jm-shadow-sm</code></li>
       <li class="box" style="box-shadow: var(--jm-shadow-md); border-color: var(--jm-colour-border)"><code>--jm-shadow-md</code></li>
@@ -178,13 +179,13 @@
   <section aria-labelledby="breakpoints">
     <h2 id="breakpoints">Breakpoints</h2>
     <p>Custom properties cannot be used inside <code>@media</code>, so write these values literally in media queries.</p>
-    <table>
-      <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Pixels at 16px base</th></tr></thead>
+    <table class="jm-table jm-table--compact">
+      <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col" class="jm-table__num">Pixels at 16px base</th></tr></thead>
       <tbody>
-        <tr><td><code>--jm-breakpoint-sm</code></td><td>40em</td><td>640</td></tr>
-        <tr><td><code>--jm-breakpoint-md</code></td><td>48em</td><td>768</td></tr>
-        <tr><td><code>--jm-breakpoint-lg</code></td><td>64em</td><td>1024</td></tr>
-        <tr><td><code>--jm-breakpoint-xl</code></td><td>80em</td><td>1280</td></tr>
+        <tr><td><code>--jm-breakpoint-sm</code></td><td>40em</td><td class="jm-table__num">640</td></tr>
+        <tr><td><code>--jm-breakpoint-md</code></td><td>48em</td><td class="jm-table__num">768</td></tr>
+        <tr><td><code>--jm-breakpoint-lg</code></td><td>64em</td><td class="jm-table__num">1024</td></tr>
+        <tr><td><code>--jm-breakpoint-xl</code></td><td>80em</td><td class="jm-table__num">1280</td></tr>
       </tbody>
     </table>
   </section>

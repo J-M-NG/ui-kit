@@ -94,23 +94,23 @@
     --jm-space-8: 4rem; /* 64px */
     --jm-space-9: 6rem; /* 96px */
 
-    /* Typography: DM Sans for body and component labels; DM Serif Display for page and
-       section headings (h1 to h3) only, with system fallbacks if web fonts are not loaded.
-       Hook: override --jm-font-family-heading (for example to system sans). */
+    /* Typography: DM Sans for body, tables and controls; Plus Jakarta Sans for page
+       and section headings (h1 to h3), with system fallbacks if web fonts are not loaded.
+       Hook: override --jm-font-family-heading (for example to system sans or an editorial serif). */
     --jm-font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-    --jm-font-family-heading: "DM Serif Display", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", "DejaVu Serif", serif;
+    --jm-font-family-heading: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
     --jm-font-family-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
     --jm-font-size-xs: 0.8125rem; /* 13px: captions only, never body text */
     --jm-font-size-sm: 0.875rem; /* 14px */
     --jm-font-size-md: 1rem; /* 16px: body */
-    --jm-font-size-lg: 1.1875rem; /* 19px: lead text, h4 */
-    --jm-font-size-xl: 1.5rem; /* 24px: h3 */
-    --jm-font-size-2xl: 2rem; /* 32px: h2 */
-    --jm-font-size-3xl: 2.75rem; /* 44px: h1 */
+    --jm-font-size-lg: 1.0625rem; /* 17px: lead text, h4 */
+    --jm-font-size-xl: 1.25rem; /* 20px: h3 */
+    --jm-font-size-2xl: 1.6875rem; /* 27px: h2 */
+    --jm-font-size-3xl: 2.5rem; /* 40px: h1 */
 
-    --jm-line-height-tight: 1.2;
-    --jm-line-height-normal: 1.5;
+    --jm-line-height-tight: 1.22;
+    --jm-line-height-normal: 1.55;
 
     --jm-font-weight-normal: 400;
     --jm-font-weight-medium: 500;
@@ -175,7 +175,7 @@
   }
 
   /* ------------------------------------------------------------------
-     Light theme (default). Obsidian neutral accent.
+     Light theme (default). Obsidian neutral accent with distinct blue links.
      Text pairs must reach 4.5:1; borders, focus and status marks 3:1.
      Checked by tests/check_contrast.py.
      ------------------------------------------------------------------ */
@@ -185,12 +185,13 @@
     --jm-colour-background: var(--jm-grey-50);
     --jm-colour-surface: var(--jm-grey-0);
     --jm-colour-surface-sunken: var(--jm-grey-100);
+    --jm-colour-field: var(--jm-grey-0);
 
     --jm-colour-text: var(--jm-grey-900);
     --jm-colour-text-secondary: var(--jm-grey-600);
 
     --jm-colour-border: var(--jm-grey-200); /* decorative dividers only */
-    --jm-colour-border-strong: var(--jm-grey-500); /* form controls: 3:1 */
+    --jm-colour-border-strong: var(--jm-grey-500); /* form controls and secondary buttons: 3:1 */
 
     --jm-colour-accent: var(--jm-grey-900);
     --jm-colour-accent-hover: var(--jm-grey-700);
@@ -198,11 +199,18 @@
     --jm-colour-on-accent-container: var(--jm-grey-900);
     --jm-colour-on-accent: var(--jm-grey-0);
 
-    --jm-colour-link: var(--jm-grey-900);
-    --jm-colour-link-hover: var(--jm-grey-700);
+    --jm-colour-link: var(--jm-blue-600);
+    --jm-colour-link-hover: var(--jm-blue-800);
     --jm-colour-link-visited: var(--jm-purple-600);
 
-    --jm-colour-focus: var(--jm-grey-900);
+    --jm-colour-focus: var(--jm-blue-600);
+
+    --jm-colour-danger-fill: var(--jm-red-700);
+    --jm-colour-danger-fill-hover: var(--jm-red-600);
+    --jm-colour-on-danger: var(--jm-grey-0);
+
+    --jm-colour-disabled-background: var(--jm-grey-100);
+    --jm-colour-disabled-text: var(--jm-grey-500);
 
     --jm-colour-success: var(--jm-green-600);
     --jm-colour-success-text: var(--jm-green-700);
@@ -243,7 +251,7 @@
     --jm-colour-heat-text-5: var(--jm-grey-0);
 
     /* Overlay surfaces and scrim. */
-    --jm-glass-surface: rgb(255 255 255 / 0.82);
+    --jm-glass-surface: rgb(255 255 255 / 0.86);
     --jm-colour-scrim: rgb(14 16 18 / 0.45);
 
     /* Elevation scale (one edge treatment per surface: border OR shadow, never both):
@@ -266,6 +274,7 @@
       --jm-colour-background: var(--jm-grey-900);
       --jm-colour-surface: var(--jm-grey-800);
       --jm-colour-surface-sunken: var(--jm-grey-950);
+      --jm-colour-field: var(--jm-grey-950);
 
       --jm-colour-text: var(--jm-grey-50);
       --jm-colour-text-secondary: var(--jm-grey-300);
@@ -279,11 +288,18 @@
       --jm-colour-on-accent-container: var(--jm-grey-50);
       --jm-colour-on-accent: var(--jm-grey-950);
 
-      --jm-colour-link: var(--jm-grey-50);
-      --jm-colour-link-hover: var(--jm-grey-200);
+      --jm-colour-link: var(--jm-blue-300);
+      --jm-colour-link-hover: var(--jm-blue-200);
       --jm-colour-link-visited: var(--jm-purple-300);
 
-      --jm-colour-focus: var(--jm-grey-50);
+      --jm-colour-focus: var(--jm-blue-300);
+
+      --jm-colour-danger-fill: var(--jm-red-600);
+      --jm-colour-danger-fill-hover: var(--jm-red-700);
+      --jm-colour-on-danger: var(--jm-grey-0);
+
+      --jm-colour-disabled-background: var(--jm-grey-950);
+      --jm-colour-disabled-text: var(--jm-grey-400);
 
       --jm-colour-success: var(--jm-green-300);
       --jm-colour-success-text: var(--jm-green-300);
@@ -319,7 +335,7 @@
       --jm-colour-heat-text-4: var(--jm-grey-900);
       --jm-colour-heat-text-5: var(--jm-grey-900);
 
-      --jm-glass-surface: rgb(36 40 45 / 0.80);
+      --jm-glass-surface: rgb(36 40 45 / 0.86);
       --jm-colour-scrim: rgb(0 0 0 / 0.62);
 
       --jm-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
@@ -334,6 +350,7 @@
     --jm-colour-background: var(--jm-grey-900);
     --jm-colour-surface: var(--jm-grey-800);
     --jm-colour-surface-sunken: var(--jm-grey-950);
+    --jm-colour-field: var(--jm-grey-950);
 
     --jm-colour-text: var(--jm-grey-50);
     --jm-colour-text-secondary: var(--jm-grey-300);
@@ -347,11 +364,18 @@
     --jm-colour-on-accent-container: var(--jm-grey-50);
     --jm-colour-on-accent: var(--jm-grey-950);
 
-    --jm-colour-link: var(--jm-grey-50);
-    --jm-colour-link-hover: var(--jm-grey-200);
+    --jm-colour-link: var(--jm-blue-300);
+    --jm-colour-link-hover: var(--jm-blue-200);
     --jm-colour-link-visited: var(--jm-purple-300);
 
-    --jm-colour-focus: var(--jm-grey-50);
+    --jm-colour-focus: var(--jm-blue-300);
+
+    --jm-colour-danger-fill: var(--jm-red-600);
+    --jm-colour-danger-fill-hover: var(--jm-red-700);
+    --jm-colour-on-danger: var(--jm-grey-0);
+
+    --jm-colour-disabled-background: var(--jm-grey-950);
+    --jm-colour-disabled-text: var(--jm-grey-400);
 
     --jm-colour-success: var(--jm-green-300);
     --jm-colour-success-text: var(--jm-green-300);
@@ -387,7 +411,7 @@
     --jm-colour-heat-text-4: var(--jm-grey-900);
     --jm-colour-heat-text-5: var(--jm-grey-900);
 
-    --jm-glass-surface: rgb(36 40 45 / 0.80);
+    --jm-glass-surface: rgb(36 40 45 / 0.86);
     --jm-colour-scrim: rgb(0 0 0 / 0.62);
 
     --jm-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
@@ -443,22 +467,38 @@
     margin: 0 0 var(--jm-space-4);
     font-family: var(--jm-font-family-heading);
     line-height: var(--jm-line-height-tight);
-    font-weight: var(--jm-font-weight-normal);
-    text-wrap: balance;
+    font-weight: var(--jm-font-weight-semibold);
+    text-wrap: pretty;
   }
 
   h1 {
-    font-size: clamp(2rem, 1.5rem + 2vw, var(--jm-font-size-3xl));
-    letter-spacing: -0.025em;
+    max-width: 32ch;
+    font-size: clamp(1.875rem, 1.45rem + 1.8vw, var(--jm-font-size-3xl));
+    font-weight: var(--jm-font-weight-bold);
+    line-height: 1.15;
+    letter-spacing: -0.022em;
   }
-  h2 { font-size: var(--jm-font-size-2xl); letter-spacing: -0.015em; }
-  h3 { font-size: var(--jm-font-size-xl); }
 
-  /* h4 is a component-level label: sans, like panel and card titles. */
+  h2 {
+    max-width: 38ch;
+    font-size: var(--jm-font-size-2xl);
+    line-height: 1.2;
+    letter-spacing: -0.016em;
+  }
+
+  h3 {
+    max-width: 44ch;
+    font-size: var(--jm-font-size-xl);
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
+
+  /* h4 is a component-level label: body sans, like panel and card titles. */
   h4 {
     font-family: var(--jm-font-family);
     font-size: var(--jm-font-size-lg);
     font-weight: var(--jm-font-weight-semibold);
+    line-height: 1.35;
   }
 
   p {
@@ -472,14 +512,16 @@
   pre,
   samp {
     font-family: var(--jm-font-family-mono);
-    font-size: 0.9em;
+    font-size: 0.875em;
   }
 
   :not(pre) > code,
   kbd {
-    padding: 0.1em 0.4em;
+    padding: 0.08em 0.32em;
+    border: var(--jm-border-width) solid var(--jm-colour-border);
     border-radius: var(--jm-radius-xs);
     background: var(--jm-colour-surface-sunken);
+    color: var(--jm-colour-text);
   }
 
   pre {
@@ -581,6 +623,7 @@
   }
 
   .jm-stack > * {
+    min-width: 0;
     margin-block: 0;
   }
 
@@ -633,7 +676,9 @@
     margin-right: auto;
     font-family: var(--jm-font-family-heading);
     font-size: var(--jm-font-size-lg);
-    font-weight: var(--jm-font-weight-normal);
+    font-weight: var(--jm-font-weight-bold);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
     color: var(--jm-colour-text);
     text-decoration: none;
   }
@@ -649,6 +694,7 @@
   .jm-header__nav ul {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--jm-space-1);
     margin: 0;
     padding: 0;
@@ -657,11 +703,15 @@
 
   .jm-header__nav a,
   .jm-header__nav a:visited {
-    display: inline-block;
-    padding: 0.35rem var(--jm-space-3);
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0 var(--jm-space-3);
     border-radius: var(--jm-radius-md);
     color: var(--jm-colour-text-secondary);
     font-size: var(--jm-font-size-sm);
+    font-weight: var(--jm-font-weight-medium);
+    line-height: 1.2;
     text-decoration: none;
     transition: background-color var(--jm-duration-fast) var(--jm-ease-standard),
       color var(--jm-duration-fast) var(--jm-ease-standard);
@@ -672,23 +722,18 @@
     color: var(--jm-colour-text);
   }
 
-  /* Phones: name and utilities on the first row, navigation on its own row. */
+  /* Phones: name and utilities on the first row, navigation flush-left on its own row. */
   @media (max-width: 47.99em) {
     .jm-header__nav {
       order: 1;
       flex-basis: 100%;
-      margin-inline: calc(-1 * var(--jm-space-3));
-    }
-
-    .jm-header__nav ul {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
     }
   }
 
   /* Tonal indicator with weight cue (non-colour indicator for current page). */
   .jm-header__nav a[aria-current="page"] {
     background: var(--jm-colour-accent-container);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--jm-colour-on-accent-container) 18%, transparent);
     color: var(--jm-colour-on-accent-container);
     font-weight: var(--jm-font-weight-semibold);
   }
@@ -725,7 +770,7 @@
     color: var(--jm-colour-on-accent);
     font: inherit;
     font-weight: var(--jm-font-weight-medium);
-    line-height: var(--jm-line-height-tight);
+    line-height: 1.2;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
@@ -752,25 +797,25 @@
   /* M3 Filled Tonal: softer than primary, richer than secondary. */
   .jm-button--tonal,
   .jm-button--tonal:visited {
-    border-color: transparent;
+    border-color: color-mix(in srgb, var(--jm-colour-on-accent-container) 18%, transparent);
     background: var(--jm-colour-accent-container);
     color: var(--jm-colour-on-accent-container);
   }
 
   .jm-button--tonal:hover {
-    background: color-mix(in srgb, var(--jm-colour-accent-container) 92%, var(--jm-colour-on-accent-container));
+    background: color-mix(in srgb, var(--jm-colour-accent-container) 90%, var(--jm-colour-on-accent-container));
     color: var(--jm-colour-on-accent-container);
   }
 
   .jm-button--secondary,
   .jm-button--secondary:visited {
-    border-color: var(--jm-colour-border);
+    border-color: var(--jm-colour-border-strong);
     background: var(--jm-colour-surface);
     color: var(--jm-colour-text);
   }
 
   .jm-button--secondary:hover {
-    border-color: var(--jm-colour-border-strong);
+    border-color: var(--jm-colour-text);
     background: color-mix(in srgb, var(--jm-colour-surface) 92%, var(--jm-colour-text));
     color: var(--jm-colour-text);
   }
@@ -792,20 +837,34 @@
   .jm-button--warning,
   .jm-button--warning:visited {
     border-color: transparent;
-    background: var(--jm-colour-error-text);
-    color: var(--jm-colour-background);
+    background: var(--jm-colour-danger-fill);
+    color: var(--jm-colour-on-danger);
   }
 
   .jm-button--warning:hover {
-    background: var(--jm-colour-error);
-    color: var(--jm-colour-background);
+    background: var(--jm-colour-danger-fill-hover);
+    color: var(--jm-colour-on-danger);
   }
 
+  /* Disabled buttons use explicit muted tokens (>= 4.5:1) rather than opacity washout. */
   .jm-button:disabled,
   .jm-button[aria-disabled="true"] {
-    opacity: 0.48;
+    border-color: var(--jm-colour-border);
+    background: var(--jm-colour-disabled-background);
+    color: var(--jm-colour-disabled-text);
     cursor: not-allowed;
     transform: none;
+  }
+
+  .jm-button--secondary:disabled,
+  .jm-button--secondary[aria-disabled="true"] {
+    background: transparent;
+  }
+
+  .jm-button--ghost:disabled,
+  .jm-button--ghost[aria-disabled="true"] {
+    border-color: transparent;
+    background: transparent;
   }
 
   /* ---- Form fields ---- */
@@ -822,22 +881,28 @@
   }
 
   .jm-label {
+    margin: 0;
     font-weight: var(--jm-font-weight-semibold);
   }
 
   .jm-label--large {
     font-family: var(--jm-font-family-heading);
     font-size: var(--jm-font-size-xl);
-    font-weight: var(--jm-font-weight-normal);
+    font-weight: var(--jm-font-weight-semibold);
     line-height: var(--jm-line-height-tight);
+    letter-spacing: -0.01em;
   }
 
   .jm-hint {
+    margin: 0;
     color: var(--jm-colour-text-secondary);
+    font-size: var(--jm-font-size-sm);
   }
 
   .jm-error-message {
+    margin: 0;
     color: var(--jm-colour-error-text);
+    font-size: var(--jm-font-size-sm);
     font-weight: var(--jm-font-weight-semibold);
   }
 
@@ -849,7 +914,7 @@
     padding: var(--jm-space-2) var(--jm-space-3);
     border: var(--jm-border-width) solid var(--jm-colour-border-strong);
     border-radius: var(--jm-radius-sm);
-    background: var(--jm-colour-surface);
+    background: var(--jm-colour-field);
     color: var(--jm-colour-text);
     font: inherit;
     transition: border-color var(--jm-duration-fast) var(--jm-ease-standard),
@@ -859,8 +924,16 @@
   .jm-input:hover:not(:disabled),
   .jm-select:hover:not(:disabled),
   .jm-textarea:hover:not(:disabled) {
-    border-color: var(--jm-colour-text-secondary);
-    background: var(--jm-colour-surface);
+    border-color: var(--jm-colour-text);
+  }
+
+  .jm-input:disabled,
+  .jm-select:disabled,
+  .jm-textarea:disabled {
+    border-color: var(--jm-colour-border);
+    background: var(--jm-colour-disabled-background);
+    color: var(--jm-colour-disabled-text);
+    cursor: not-allowed;
   }
 
   .jm-textarea {
@@ -949,6 +1022,7 @@
   .jm-choice__hint {
     grid-column: 2;
     color: var(--jm-colour-text-secondary);
+    font-size: var(--jm-font-size-sm);
   }
 
   /* ---- Error summary (top of the page after a failed submit) ---- */
@@ -987,6 +1061,7 @@
   .jm-summary-list {
     display: grid;
     grid-template-columns: minmax(8rem, 1fr) 2fr auto;
+    align-items: baseline;
     margin: 0;
   }
 
@@ -1002,15 +1077,20 @@
   }
 
   .jm-summary-list dt {
-    font-weight: var(--jm-font-weight-bold);
+    font-weight: var(--jm-font-weight-semibold);
   }
 
   .jm-summary-list__actions {
+    padding-right: 0;
     text-align: right;
   }
 
   .jm-summary-list--no-actions {
     grid-template-columns: minmax(8rem, 1fr) 2fr;
+  }
+
+  .jm-summary-list--no-actions dd {
+    padding-right: 0;
   }
 
   @media (max-width: 40em) {
@@ -1031,15 +1111,17 @@
 
   /* ---- Status tag (always a word, never colour alone) ---- */
   .jm-tag {
-    display: inline-block;
-    padding: 0.2rem var(--jm-space-3);
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.625rem;
     border-radius: var(--jm-radius-pill);
     background: var(--jm-colour-surface-sunken);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 26%, transparent);
     color: var(--jm-colour-text);
     font-size: var(--jm-font-size-sm);
     font-weight: var(--jm-font-weight-medium);
-    line-height: 1.4;
+    line-height: 1.3;
+    vertical-align: middle;
     white-space: nowrap;
   }
 
@@ -1102,7 +1184,12 @@
     padding: var(--jm-space-3) var(--jm-space-4) var(--jm-space-3) 0;
     border-bottom: var(--jm-border-width) solid var(--jm-colour-border);
     text-align: left;
-    vertical-align: top;
+    vertical-align: baseline;
+  }
+
+  .jm-table th:last-child,
+  .jm-table td:last-child {
+    padding-right: 0;
   }
 
   .jm-table thead th {
@@ -1129,7 +1216,9 @@
 
   /* ---- Details (expand and collapse, no JavaScript) ---- */
   .jm-details > summary {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--jm-space-2);
     cursor: pointer;
     color: var(--jm-colour-link);
     text-decoration: underline;
@@ -1138,18 +1227,18 @@
 
   .jm-details > summary::before {
     content: "";
-    display: inline-block;
-    margin-right: var(--jm-space-2);
+    flex: none;
+    width: 0;
+    height: 0;
     border-style: solid;
     border-color: transparent;
-    border-width: 0.4em 0 0.4em 0.65em;
+    border-width: 0.36em 0 0.36em 0.56em;
     border-left-color: currentColor;
-    vertical-align: 0.05em;
+    transition: transform var(--jm-duration-fast) var(--jm-ease-standard);
   }
 
   .jm-details[open] > summary::before {
-    border-width: 0.65em 0.4em 0 0.4em;
-    border-color: currentColor transparent transparent;
+    transform: rotate(90deg);
   }
 
   .jm-details > summary::-webkit-details-marker {
@@ -1210,6 +1299,7 @@
     }
 
     .jm-app__sidebar {
+      padding: var(--jm-space-6) var(--jm-space-4);
       border-right: var(--jm-border-width) solid var(--jm-colour-border);
       border-bottom: 0;
     }
@@ -1474,7 +1564,11 @@
 
   /* A table placed directly in the panel (not in __body) lines up with the header. */
   .jm-panel > .jm-table-wrap {
-    padding-inline: var(--jm-space-4);
+    margin-inline: var(--jm-space-4);
+  }
+
+  .jm-panel > .jm-table-wrap:last-child .jm-table tbody tr:last-child > * {
+    border-bottom: 0;
   }
 
   /* Key figures: a definition list read as a row of numbers, separated by rules, not cards.
@@ -1563,9 +1657,13 @@
     background: none;
     color: inherit;
     font: inherit;
-    font-weight: var(--jm-font-weight-bold);
+    font-weight: var(--jm-font-weight-semibold);
     text-align: left;
     cursor: pointer;
+  }
+
+  .jm-table th:last-child .jm-sort {
+    padding-right: 0;
   }
 
   .jm-table__num .jm-sort {
@@ -1599,6 +1697,7 @@
   .jm-trail > li {
     display: grid;
     grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: baseline;
     gap: var(--jm-space-1) var(--jm-space-4);
     padding: var(--jm-space-3) 0;
     border-bottom: var(--jm-border-width) solid var(--jm-colour-border);
@@ -1737,6 +1836,11 @@
     stroke-width: 3px;
   }
 
+  .jm-panel .jm-lines text,
+  .jm-card .jm-lines text {
+    stroke: var(--jm-colour-surface);
+  }
+
   /* Heat cells: sequential scale. Print the value in the cell. */
   .jm-heat-1 { background: var(--jm-colour-heat-1); color: var(--jm-colour-heat-text-1); }
   .jm-heat-2 { background: var(--jm-colour-heat-2); color: var(--jm-colour-heat-text-2); }
@@ -1744,7 +1848,8 @@
   .jm-heat-4 { background: var(--jm-colour-heat-4); color: var(--jm-colour-heat-text-4); }
   .jm-heat-5 { background: var(--jm-colour-heat-5); color: var(--jm-colour-heat-text-5); }
 
-  .jm-table td[class*="jm-heat-"] {
+  .jm-table td[class*="jm-heat-"],
+  .jm-table:has(td[class*="jm-heat-"]) thead th.jm-table__num {
     padding-inline: var(--jm-space-3);
   }
 
@@ -1856,19 +1961,25 @@
     min-width: 2.75rem;
     min-height: 2.75rem;
     padding: var(--jm-space-1) var(--jm-space-3);
-    border: var(--jm-border-width) solid var(--jm-colour-border);
+    border: var(--jm-border-width) solid var(--jm-colour-border-strong);
     border-radius: var(--jm-radius-md);
     background: var(--jm-colour-surface);
     color: var(--jm-colour-link);
     text-decoration: none;
     font-size: var(--jm-font-size-sm);
+    font-weight: var(--jm-font-weight-medium);
+    line-height: 1.2;
     transition: background-color var(--jm-duration-fast) var(--jm-ease-standard),
       border-color var(--jm-duration-fast) var(--jm-ease-standard),
       transform var(--jm-duration-fast) var(--jm-ease-emphasized);
   }
 
+  .jm-pagination a:visited {
+    color: var(--jm-colour-link);
+  }
+
   .jm-pagination a:hover {
-    border-color: var(--jm-colour-border-strong);
+    border-color: var(--jm-colour-text);
     background: color-mix(in srgb, var(--jm-colour-surface) 92%, var(--jm-colour-text));
   }
 
@@ -1876,7 +1987,8 @@
     transform: scale(0.96);
   }
 
-  .jm-pagination [aria-current="page"] {
+  .jm-pagination [aria-current="page"],
+  .jm-pagination a[aria-current="page"]:visited {
     border-color: var(--jm-colour-accent);
     background: var(--jm-colour-accent);
     color: var(--jm-colour-on-accent);
@@ -1898,8 +2010,12 @@
   }
 
   .jm-tabs__tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.125rem;
     margin: 0;
-    padding: 0.4rem var(--jm-space-4);
+    padding: 0 var(--jm-space-4);
     border: 0;
     border-radius: var(--jm-radius-sm);
     background: transparent;
@@ -1907,6 +2023,7 @@
     font: inherit;
     font-size: var(--jm-font-size-sm);
     font-weight: var(--jm-font-weight-medium);
+    line-height: 1.2;
     cursor: pointer;
     transition: background-color var(--jm-duration-fast) var(--jm-ease-standard),
       color var(--jm-duration-fast) var(--jm-ease-standard),
@@ -1921,7 +2038,7 @@
   /* Elevation level 1: raised active control inside a sunken track. */
   .jm-tabs__tab[aria-selected="true"] {
     background: var(--jm-colour-surface);
-    box-shadow: var(--jm-shadow-sm);
+    box-shadow: inset 0 0 0 1px var(--jm-colour-border), var(--jm-shadow-sm);
     color: var(--jm-colour-text);
   }
 

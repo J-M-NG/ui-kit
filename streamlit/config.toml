@@ -12,7 +12,7 @@ primaryColor = "#17191c"
 backgroundColor = "#f5f6f8"
 secondaryBackgroundColor = "#ffffff"
 textColor = "#17191c"
-linkColor = "#17191c"
+linkColor = "#1f5296"
 linkUnderline = false
 
 [theme.light.sidebar]
@@ -21,12 +21,12 @@ secondaryBackgroundColor = "#eaecef"
 textColor = "#17191c"
 
 [theme.dark]
-# Dark semantic tokens (Obsidian neutral accent, grey-900 background, etc.)
+# Dark semantic tokens (Obsidian neutral accent, grey-900 background, blue-300 links)
 primaryColor = "#f5f6f8"
 backgroundColor = "#17191c"
 secondaryBackgroundColor = "#24282d"
 textColor = "#f5f6f8"
-linkColor = "#f5f6f8"
+linkColor = "#7fa8dd"
 linkUnderline = false
 chartCategoricalColors = ["#7fa8dd", "#f0b44c", "#c3a6e6", "#6cc08a", "#ee8a8a"]
 
