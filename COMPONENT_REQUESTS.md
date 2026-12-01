@@ -11,7 +11,5 @@ When an adopting project needs UI that is not in the kit yet, log it here so the
 | Date | Project | What is needed | Interim class / markup | Priority | Status |
 |------|---------|----------------|------------------------|----------|--------|
 | _YYYY-MM-DD_ | _project-name_ | _Short description of the missing pattern_ | _e.g. `.jm-project-timeline` on `<ol class="jm-trail">` with extra spacing_ | low / medium / high | open / done |
-| 2026-12-01 | jazz-code | Segmented step progress bar for multi-step flows | `.jm-progress-segments` + `.jm-progress-segments__item` (`--done`, `--active`) | medium | open |
-| 2026-12-01 | jazz-code | Accessible boolean toggle switch (`role="switch"`) | `.jm-switch` + `.jm-switch__thumb` using `--jm-colour-accent` | medium | open |
-| 2026-12-01 | jazz-code | Declarative architecture diagram container | `.jm-diagram` (`<figure class="jm-diagram">`, `.jm-diagram__title`, `.jm-diagram__caption`) | low | open |
+| 2026-12-01 | jazz-code | Interactive architecture schematic diagram container with toolbar and live inspector | `.jm-diagram` (`<figure class="jm-diagram">`, `.jm-diagram__toolbar`, `.jm-diagram__canvas`, `.jm-diagram__inspector`) | medium | open |
 | 2026-11-24 | ui-kit v1 | Breadcrumbs, pagination, tabs, card, dialog | Shipped as `.jm-breadcrumbs`, `.jm-pagination`, `.jm-tabs`, `.jm-card`, `.jm-dialog` in v1.0.0 | medium | done |
