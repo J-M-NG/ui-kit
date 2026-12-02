@@ -11,6 +11,8 @@ When an adopting project needs UI that is not in the kit yet, log it here so the
 | Date | Project | What is needed | Interim class / markup | Priority | Status |
 |------|---------|----------------|------------------------|----------|--------|
 | _YYYY-MM-DD_ | _project-name_ | _Short description of the missing pattern_ | _e.g. `.jm-project-timeline` on `<ol class="jm-trail">` with extra spacing_ | low / medium / high | open / done |
+| 2026-12-02 | portfolio | Horizontal progress/stage stepper | `.jm-stepper` on `<ol>` with `.jm-stepper__step` (`is-complete`, `is-current`, `is-future`), `.jm-stepper__dot`, `.jm-stepper__label`, `.jm-stepper__desc` | medium | open |
+| 2026-12-02 | portfolio | Zero-JS mobile header disclosure menu and compact theme toggle | `<details class="jm-header__menu">` + `.jm-header__theme-btn` on `.jm-button--ghost` | medium | open |
 | 2026-12-02 | jazz-code | Scrollable single-row header nav on mobile (`<560px`) with right-edge mask fade | `.jm-header__nav` (`flex-wrap: nowrap; overflow-x: auto; mask-image: linear-gradient(...)`, `44px` tap targets) | medium | interim |
 | 2026-12-01 | jazz-code | Inline term definition popover (`.jm-popover` + dotted trigger) | `.jc-term-trigger` + `.jm-popover` (`role="tooltip"`, `.jm-popover__header`, `.jm-popover__body`, `.jm-popover__link`) | medium | open |
 | 2026-12-01 | jazz-code | Interactive architecture schematic diagram container with toolbar and live inspector | `.jm-diagram` (`<figure class="jm-diagram">`, `.jm-diagram__toolbar`, `.jm-diagram__canvas`, `.jm-diagram__inspector`) | medium | open |
