@@ -11,6 +11,7 @@ When an adopting project needs UI that is not in the kit yet, log it here so the
 | Date | Project | What is needed | Interim class / markup | Priority | Status |
 |------|---------|----------------|------------------------|----------|--------|
 | _YYYY-MM-DD_ | _project-name_ | _Short description of the missing pattern_ | _e.g. `.jm-project-timeline` on `<ol class="jm-trail">` with extra spacing_ | low / medium / high | open / done |
+| 2026-12-02 | jazz-code | Scrollable single-row header nav on mobile (`<560px`) with right-edge mask fade | `.jm-header__nav` (`flex-wrap: nowrap; overflow-x: auto; mask-image: linear-gradient(...)`, `44px` tap targets) | medium | interim |
 | 2026-12-01 | jazz-code | Inline term definition popover (`.jm-popover` + dotted trigger) | `.jc-term-trigger` + `.jm-popover` (`role="tooltip"`, `.jm-popover__header`, `.jm-popover__body`, `.jm-popover__link`) | medium | open |
 | 2026-12-01 | jazz-code | Interactive architecture schematic diagram container with toolbar and live inspector | `.jm-diagram` (`<figure class="jm-diagram">`, `.jm-diagram__toolbar`, `.jm-diagram__canvas`, `.jm-diagram__inspector`) | medium | open |
 | 2026-11-24 | ui-kit v1 | Breadcrumbs, pagination, tabs, card, dialog | Shipped as `.jm-breadcrumbs`, `.jm-pagination`, `.jm-tabs`, `.jm-card`, `.jm-dialog` in v1.0.0 | medium | done |
