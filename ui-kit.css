@@ -260,7 +260,7 @@
 
     /* Elevation scale (one edge treatment per surface: border OR shadow, never both):
        Level 0: flat with 1px --jm-colour-border (cards, panels, sidebar, banners)
-       Level 1: --jm-shadow-sm (raised active controls such as segmented tabs)
+       Level 1: --jm-shadow-sm (subtle raised controls)
        Level 2: --jm-shadow-lg (floating overlays such as dialogs) */
     --jm-shadow-sm: 0 1px 2px rgb(14 16 18 / 0.06), 0 1px 1px rgb(14 16 18 / 0.04);
     --jm-shadow-md: 0 6px 20px -4px rgb(14 16 18 / 0.08), 0 2px 6px -1px rgb(14 16 18 / 0.04);
@@ -2005,51 +2005,56 @@
     font-weight: var(--jm-font-weight-bold);
   }
 
-  /* Tabs (segmented track): pair tab buttons with panels;
-     ui-kit.js wires keyboard and selection when data-jm-tabs is set. */
+  /* Tabs (underline bar): pair tab buttons with panels (data-jm-tabs wires
+     keyboard and selection via ui-kit.js), or use <a> links with
+     aria-current="page" to switch between page sections or sub-views. */
   .jm-tabs__list {
-    display: inline-flex;
+    display: flex;
     flex-wrap: wrap;
-    gap: var(--jm-space-1);
+    gap: 0 var(--jm-space-5);
     margin: 0 0 var(--jm-space-4);
-    padding: var(--jm-space-1);
-    border: var(--jm-border-width) solid var(--jm-colour-border);
-    border-radius: var(--jm-radius-md);
-    background: var(--jm-colour-surface-sunken);
+    padding: 0;
+    border-bottom: var(--jm-border-width) solid var(--jm-colour-border);
     list-style: none;
   }
 
-  .jm-tabs__tab {
+  .jm-tabs__tab,
+  .jm-tabs__tab:visited {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 2.125rem;
-    margin: 0;
-    padding: 0 var(--jm-space-4);
+    min-height: 2.75rem; /* 44px touch target */
+    margin: 0 0 calc(-1 * var(--jm-border-width));
+    padding: var(--jm-space-2) 0;
     border: 0;
-    border-radius: var(--jm-radius-sm);
+    border-bottom: var(--jm-border-width-thick) solid transparent;
+    border-radius: var(--jm-radius-xs) var(--jm-radius-xs) 0 0;
     background: transparent;
     color: var(--jm-colour-text-secondary);
     font: inherit;
     font-size: var(--jm-font-size-sm);
     font-weight: var(--jm-font-weight-medium);
-    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+    text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--jm-duration-fast) var(--jm-ease-standard),
-      color var(--jm-duration-fast) var(--jm-ease-standard),
-      box-shadow var(--jm-duration-fast) var(--jm-ease-standard);
+    transition: color var(--jm-duration-fast) var(--jm-ease-standard),
+      border-color var(--jm-duration-fast) var(--jm-ease-standard);
   }
 
   .jm-tabs__tab:hover {
-    background: color-mix(in srgb, currentColor 6%, transparent);
+    border-bottom-color: var(--jm-colour-border-strong);
     color: var(--jm-colour-text);
+    text-decoration: none;
   }
 
-  /* Elevation level 1: raised active control inside a sunken track. */
-  .jm-tabs__tab[aria-selected="true"] {
-    background: var(--jm-colour-surface);
-    box-shadow: inset 0 0 0 1px var(--jm-colour-border), var(--jm-shadow-sm);
+  /* Active tab or section link: accent underline plus weight cue. */
+  .jm-tabs__tab[aria-selected="true"],
+  .jm-tabs__tab[aria-current="page"],
+  .jm-tabs__tab[aria-current="true"] {
+    border-bottom-color: var(--jm-colour-accent);
     color: var(--jm-colour-text);
+    font-weight: var(--jm-font-weight-semibold);
   }
 
   .jm-tabs__panel {
