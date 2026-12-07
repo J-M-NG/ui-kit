@@ -2048,13 +2048,13 @@
     text-decoration: none;
   }
 
-  /* Active tab or section link: accent underline plus weight cue. */
+  /* Active tab or section link: accent underline (same weight as inactive tabs
+     so switching does not resize the bar and shift neighbouring tabs). */
   .jm-tabs__tab[aria-selected="true"],
   .jm-tabs__tab[aria-current="page"],
   .jm-tabs__tab[aria-current="true"] {
     border-bottom-color: var(--jm-colour-accent);
     color: var(--jm-colour-text);
-    font-weight: var(--jm-font-weight-semibold);
   }
 
   .jm-tabs__panel {
