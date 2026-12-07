@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Changed
+- Tabs (`.jm-tabs__list`, `.jm-tabs__tab`): replaced the segmented sunken track with a full-width underline tab bar (1px `--jm-colour-border` rule with a 2px `--jm-colour-accent` active underline and semibold weight). `.jm-tabs__tab` now also styles `<a>` links with `aria-current="page"` or `aria-current="true"` for switching between page sections or sub-views without JavaScript.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added

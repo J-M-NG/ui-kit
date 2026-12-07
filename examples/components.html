@@ -331,19 +331,23 @@
           </ul>
         </nav>
         <div class="jm-tabs" data-jm-tabs>
-          <div class="jm-tabs__list" role="tablist" aria-label="Example tabs">
-            <button class="jm-tabs__tab" type="button" role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="true">Summary</button>
-            <button class="jm-tabs__tab" type="button" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1">History</button>
+          <div class="jm-tabs__list" role="tablist" aria-label="Print queue sections">
+            <button class="jm-tabs__tab" type="button" role="tab" id="tab-active" aria-controls="panel-active" aria-selected="true">Active jobs (5)</button>
+            <button class="jm-tabs__tab" type="button" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false" tabindex="-1">Sign-off log</button>
+            <button class="jm-tabs__tab" type="button" role="tab" id="tab-archived" aria-controls="panel-archived" aria-selected="false" tabindex="-1">Archived</button>
           </div>
-          <div class="jm-tabs__panel" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary">
-            <p>3 jobs queued, 1 waiting for proof sign-off.</p>
+          <div class="jm-tabs__panel" role="tabpanel" id="panel-active" aria-labelledby="tab-active">
+            <p>3 jobs queued, 2 waiting for proof sign-off.</p>
           </div>
-          <div class="jm-tabs__panel" role="tabpanel" id="panel-history" aria-labelledby="tab-history" hidden>
+          <div class="jm-tabs__panel" role="tabpanel" id="panel-log" aria-labelledby="tab-log" hidden>
             <p>Last update: Hannah approved #40 at 09:15.</p>
+          </div>
+          <div class="jm-tabs__panel" role="tabpanel" id="panel-archived" aria-labelledby="tab-archived" hidden>
+            <p>12 completed print runs archived this quarter.</p>
           </div>
         </div>
       </div>
-      <p class="example-code"><code>.jm-breadcrumbs</code>, <code>.jm-pagination</code>, <code>.jm-tabs</code> with <code>data-jm-tabs</code>.</p>
+      <p class="example-code"><code>.jm-breadcrumbs</code>, <code>.jm-pagination</code>, <code>.jm-tabs</code> with <code>data-jm-tabs</code> (also works on <code>&lt;a class="jm-tabs__tab" aria-current="page"&gt;</code> for section links).</p>
     </section>
 
     <section class="jm-stack" aria-labelledby="card-dialog">
