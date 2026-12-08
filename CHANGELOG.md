@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Changed
+- Updated `CLAUDE.md`, `jm-ui-kit`, and `sync-ui-kit` with the Core Principle (one-sentence screen clarity), the Pile-Up Rule (max 2 tells per screen, ideally 0–1), and explicit bans on Instrument Serif defaults, single italicised headline words, decorative dithering/grain, and 3-icon-card rows.
+- Replaced `border-left-color` with full `border-color` on status swatch cards in `examples/index.html`.
+
 ## [1.2.0] - 2026-12-08
 
 ### Added
