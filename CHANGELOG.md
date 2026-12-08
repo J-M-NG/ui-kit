@@ -4,6 +4,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-08
+
 ### Added
 - Soft surface tokens: `--jm-glass-card`, `--jm-hairline`, `--jm-hairline-strong`, `--jm-tonal-fill`, and `--jm-tonal-fill-hover` in light and dark themes.
 - Canvas-first layout primitives: `.jm-section` (borderless hairline-separated section), `.jm-bar--glass` (frosted docked/floating control bar), and `.jm-figures--hero` (large-scale primary metric modifier).
