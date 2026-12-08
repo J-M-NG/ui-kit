@@ -4,8 +4,18 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Added
+- Soft surface tokens: `--jm-glass-card`, `--jm-hairline`, `--jm-hairline-strong`, `--jm-tonal-fill`, and `--jm-tonal-fill-hover` in light and dark themes.
+- Canvas-first layout primitives: `.jm-section` (borderless hairline-separated section), `.jm-bar--glass` (frosted docked/floating control bar), and `.jm-figures--hero` (large-scale primary metric modifier).
+- Page budget guardrails in `CLAUDE.md` and `jm-ui-kit` skill (max 1 boxed surface per column, event-only banners, one framing sentence per view, docked controls).
+
 ### Changed
-- Tabs (`.jm-tabs__list`, `.jm-tabs__tab`): replaced the segmented sunken track with a full-width underline tab bar (1px `--jm-colour-border` rule with a 2px `--jm-colour-accent` active underline and constant font weight to prevent horizontal shift). `.jm-tabs__tab` now also styles `<a>` links with `aria-current="page"` or `aria-current="true"` for switching between page sections or sub-views without JavaScript.
+- Soft glass-lite surfaces: `.jm-panel` and `.jm-card` now use `--jm-glass-card`, `--jm-hairline`, and `--jm-shadow-sm` instead of heavy opaque borders; `.jm-button--secondary` and `.jm-pagination` use `--jm-tonal-fill` + `--jm-hairline-strong` instead of harsh dark outlines, with `:active` scale squish removed.
+- Tighter corner radius scale (`4px` / `6px` / `8px` / `12px` / `16px`) and calmer neutral grey steps (`#f3f5f7` misty light canvas, `#121519` dark canvas; synced to `streamlit/config.toml`).
+- Header navigation (`.jm-header__nav`): active page indicator now uses a 2px `--jm-colour-accent` underline with constant font weight (0px shift), matching `.jm-tabs__tab`.
+- Banners (`.jm-banner`, `.jm-error-summary`): replaced the 4px left-stripe accent with a clean 1px semantic tinted border.
+- Tabs (`.jm-tabs__list`, `.jm-tabs__tab`): replaced the segmented sunken track with a full-width underline tab bar (1px `--jm-hairline` rule with a 2px `--jm-colour-accent` active underline and constant font weight to prevent horizontal shift). `.jm-tabs__tab` now also styles `<a>` links with `aria-current="page"` or `aria-current="true"` for switching between page sections or sub-views without JavaScript.
+- Composition example (`examples/dashboard.html`): moved Key figures (`.jm-figures--hero`) and Activity trail onto the canvas with `.jm-section` to demonstrate the canvas-first standard.
 
 ## [1.0.0] - 2026-11-30
 

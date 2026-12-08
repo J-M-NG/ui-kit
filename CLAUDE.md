@@ -18,16 +18,12 @@ When building a UI and no `jm-` class exists in `ui-kit.css`:
 ## Naming
 Follow the Naming section of the vault's `CLAUDE.md`: branches `ui-kit/<type>-<short-description>`, commits and pull request titles start with `ui-kit:`.
 
-## Anti-slop rules
-Standing design constraints for all edits to this kit:
-- No `backdrop-filter` blur on static surfaces (cards, panels, sidebars). Blur is reserved for overlays only (sticky header, mobile TOC bar, dialog scrim).
-- No radial-gradient or ambient glow page backgrounds.
-- No gradient buttons, inset top highlights, or `translateY` hover lifts.
-- No indigo/violet or beige defaults.
-- No uppercase tracked eyebrow labels.
-- No card-in-card or panel-in-card nesting.
-- No em-dashes (`—`) in UI copy or docs; use commas, colons or full stops.
-- No invented display stats or marketing filler.
-- No emoji as UI icons.
-- Pill radius is for status tags only (plus non-interactive data bars).
-- One edge treatment per surface: border OR shadow, never both.
+## Anti-slop & page budget rules
+Standing design constraints for all edits to this kit and adopting projects:
+- **Canvas-first layout (max 1 boxed surface layer per column):** Let headings, underline tabs, key figures (`.jm-figures`), and prose sit directly on the canvas separated by `.jm-section` hairlines. Reserve `.jm-panel` and `.jm-card` for primary interactive stages or focused groups; never nest cards or panels.
+- **Event-only banners:** Never render a banner for a nominal/idle state ("No rule breaks on this step"). Only show `.jm-banner` when a real alert or state change occurs, using clean 1px tinted borders (no 4px left-stripe tell on banners).
+- **One framing sentence per view:** Do not repeat the same explanation across an intro subtitle, card subtitles, and a callout strip; put secondary detail behind `<details class="jm-details">` or an inline popover.
+- **Docked controls:** Keep playback, filter, or toolbar controls attached to the stage or table they operate on (`.jm-bar--glass`), on a clean single row without ragged wrapping.
+- **Soft surfaces & intentional glass:** Prefer `--jm-glass-card`, `--jm-hairline`, and `--jm-tonal-fill` over harsh wireframe outlines. Reserve `backdrop-filter` blur for floating or docked chrome (sticky header, mobile TOC bar, `.jm-bar--glass`, popovers, dialog scrim); never blur static text cards.
+- **No decorative slop:** No radial-gradient or ambient glow page backgrounds, no gradient buttons, no inset top highlights, no `translateY` hover lifts or `:active` scale squish, no indigo/violet or beige defaults, no uppercase tracked eyebrow labels, no em-dashes in UI copy or docs, no invented display stats or marketing filler, no emoji as UI icons.
+- **Shape & nav consistency:** Pill radius is for status tags only (plus non-interactive data bars). Both `.jm-header__nav` and `.jm-tabs__tab` use a 2px `--jm-colour-accent` underline with constant font weight (0px horizontal shift).
