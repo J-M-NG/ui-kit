@@ -250,15 +250,25 @@
     </section>
 
     <section class="jm-stack" aria-labelledby="tags">
-      <h2 id="tags">Status tags</h2>
-      <p>A tag is always a word. The colour is a second cue, not the only one.</p>
-      <div class="example jm-cluster">
-        <span class="jm-tag">Queued</span>
-        <span class="jm-tag jm-tag--info">In progress</span>
-        <span class="jm-tag jm-tag--warning">Needs proof</span>
-        <span class="jm-tag jm-tag--success">Approved</span>
-        <span class="jm-tag jm-tag--error">Held</span>
+      <h2 id="tags">Status tags and inline status</h2>
+      <p>A status is always a word. Use flat <code>4px</code> <code>.jm-tag</code> labels sparingly for high-signal states, and boxless <code>.jm-status</code> in dense tables and trails. Never use <code>999px</code> pills or wrap metadata in tags.</p>
+      <div class="example jm-stack jm-stack--tight">
+        <div class="jm-cluster">
+          <span class="jm-tag">Queued</span>
+          <span class="jm-tag jm-tag--info">In progress</span>
+          <span class="jm-tag jm-tag--warning">Needs proof</span>
+          <span class="jm-tag jm-tag--success">Approved</span>
+          <span class="jm-tag jm-tag--error">Held</span>
+        </div>
+        <div class="jm-cluster">
+          <span class="jm-status">Queued</span>
+          <span class="jm-status jm-status--info">In progress</span>
+          <span class="jm-status jm-status--warning">Needs proof</span>
+          <span class="jm-status jm-status--success">Approved</span>
+          <span class="jm-status jm-status--error">Held</span>
+        </div>
       </div>
+      <p class="example-code"><code>.jm-tag</code> (<code>--info</code>, <code>--warning</code>, <code>--success</code>, <code>--error</code>) and boxless <code>.jm-status</code>.</p>
     </section>
 
     <section class="jm-stack" aria-labelledby="banners">

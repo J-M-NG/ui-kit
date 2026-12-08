@@ -4,7 +4,7 @@
 
 The CSS I use for forms, tables and dashboards across my projects. It's one stylesheet with no framework and no build step, plus an optional script and a Streamlit theme. Colours pass WCAG 2.2 AA contrast in light and dark. Projects can change the accent colour, heading font and corner radius; everything else is shared.
 
-**Status:** 1.1.0. Copy `ui-kit.css` from a tagged release (for example `v1.1.0`) so your copy does not move under you. Documentation site: [https://j-m-ng.github.io/ui-kit/](https://j-m-ng.github.io/ui-kit/).
+**Status:** 1.2.0. Copy `ui-kit.css` from a tagged release (for example `v1.2.0`) so your copy does not move under you. Documentation site: [https://j-m-ng.github.io/ui-kit/](https://j-m-ng.github.io/ui-kit/).
 
 ## What's in the repo
 - `ui-kit.css`: tokens, base styles and `jm-` components in cascade layers.
