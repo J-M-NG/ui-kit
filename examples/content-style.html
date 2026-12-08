@@ -76,15 +76,17 @@
     <section class="jm-stack" aria-labelledby="headings">
       <h2 id="headings">Headings</h2>
       <p>Use sentence case. Someone skimming the headings alone should know what each section covers.</p>
-      <div class="site-grid site-grid--2">
-        <article class="jm-card">
-          <div class="jm-card__header"><h3 class="jm-card__title">Do</h3></div>
-          <div class="jm-card__body"><p><strong>Orders due this week</strong></p><p class="jm-secondary-text">Says what is listed and for when.</p></div>
-        </article>
-        <article class="jm-card">
-          <div class="jm-card__header"><h3 class="jm-card__title">Avoid</h3></div>
-          <div class="jm-card__body"><p><strong>Your orders</strong></p><p class="jm-secondary-text">Vague when the page already shows orders.</p></div>
-        </article>
+      <div class="jm-split jm-split--divided jm-section">
+        <div class="jm-stack jm-stack--tight">
+          <p class="jm-status jm-status--success">Do</p>
+          <p><strong>Orders due this week</strong></p>
+          <p class="jm-secondary-text">Says what is listed and for when.</p>
+        </div>
+        <div class="jm-stack jm-stack--tight">
+          <p class="jm-status jm-status--error">Avoid</p>
+          <p><strong>Your orders</strong></p>
+          <p class="jm-secondary-text">Vague when the page already shows orders.</p>
+        </div>
       </div>
     </section>
 

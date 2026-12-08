@@ -4,6 +4,17 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-08
+
+### Added
+- Boxless inline status indicator (`.jm-status`, `--success`, `--warning`, `--error`, `--info`) with a crisp square mark and zero background box for dense tables and trails.
+- Borderless layout primitives: `.jm-list` (hairline-ruled directory/list rows replacing card grids), `.jm-meta` (dot-separated inline metadata strip replacing metadata pills), and `.jm-split` / `.jm-split--divided` (open two-column layout).
+
+### Changed
+- Zero-pill policy: `.jm-tag` now uses a crisp `4px` (`--jm-radius-xs`) flat label with no `999px` pill bubble or translucent inset border; `.jm-bars` uses `2px` crisp bar ends instead of pills.
+- Content style example (`examples/content-style.html`): replaced Do/Avoid cards with `.jm-split.jm-split--divided`; `examples/dashboard.html` Activity trail now uses `.jm-status`.
+- Updated `CLAUDE.md`, `jm-ui-kit`, and `sync-ui-kit` skills with explicit zero-pill and card-restriction rules.
+
 ## [1.1.0] - 2026-12-08
 
 ### Added
