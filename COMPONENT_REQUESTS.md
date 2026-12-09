@@ -11,6 +11,9 @@ When an adopting project needs UI that is not in the kit yet, log it here so the
 | Date | Project | What is needed | Interim class / markup | Priority | Status |
 |------|---------|----------------|------------------------|----------|--------|
 | _YYYY-MM-DD_ | _project-name_ | _Short description of the missing pattern_ | _e.g. `.jm-project-timeline` on `<ol class="jm-trail">` with extra spacing_ | low / medium / high | open / done |
+| 2026-12-09 | quorum | Interactive strategic payoff matrix table with row-select buttons | `.jm-payoff-matrix` on `<table class="jm-table">` with `.jm-payoff-matrix__pick` (`aria-pressed`) and `.jm-payoff-matrix__cell--selected` | medium | open |
+| 2026-12-09 | quorum | Threshold-marked progress meter and macro gauge marker | `.jm-mandate-meter` (`.jm-mandate-meter__track`, `__fill`, `__floor` tick) and `.jm-macro-gauge__threshold` on `.jm-bars` | medium | open |
+| 2026-12-09 | quorum | Selectable multi-option card-less checkbox lever grid with cap state | `.jm-encore-levers` + `.jm-encore-lever` (`data-selected`, `data-disabled` using explicit disabled tokens) | low | open |
 | 2026-12-02 | portfolio | Horizontal progress/stage stepper | `.jm-stepper` on `<ol>` with `.jm-stepper__step` (`is-complete`, `is-current`, `is-future`), `.jm-stepper__dot`, `.jm-stepper__label`, `.jm-stepper__desc` | medium | open |
 | 2026-12-02 | portfolio | Zero-JS mobile header disclosure menu and compact theme toggle | `<details class="jm-header__menu">` + `.jm-header__theme-btn` on `.jm-button--ghost` | medium | open |
 | 2026-12-02 | jazz-code | Scrollable single-row header nav on mobile (`<560px`) with right-edge mask fade | `.jm-header__nav` (`flex-wrap: nowrap; overflow-x: auto; mask-image: linear-gradient(...)`, `44px` tap targets) | medium | interim |
